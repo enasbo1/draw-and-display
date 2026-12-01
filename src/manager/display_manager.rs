@@ -3,9 +3,9 @@ use crate::draw::{Displayable};
 use crate::manager::draw_manager::DrawManager;
 use crate::utility::Transform;
 
-pub struct DisplayManager<S:Displayable, T:Transform<S::P>> {
+pub struct DisplayManager<S:Displayable, T> where T: Transform<S::P> {
     base: DrawManager<S>,
-    transform: T,
+    pub transform: T,
     transformed: Vec<S>,
 }
 
